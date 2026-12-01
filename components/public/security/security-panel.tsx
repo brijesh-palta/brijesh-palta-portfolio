@@ -275,7 +275,7 @@ export function SecurityPanel() {
     <section className="px-4 py-28 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 border-b border-border/40 pb-8">
-          <div className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300">
+          <div className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
             <ShieldCheck className="h-4 w-4" />
             BP &gt; SECURITY KNOWLEDGE TERMINAL
           </div>
@@ -286,33 +286,33 @@ export function SecurityPanel() {
           </p>
         </div>
 
-        <div className="mb-8 border-l-2 border-emerald-500/60 bg-emerald-500/5 px-4 py-3 text-sm text-muted-foreground">
+        <div className="mb-8 border-l-2 border-primary/60 bg-primary/5 px-4 py-3 text-sm text-muted-foreground">
           This is a defensive knowledge base for security education only. It does not run commands, scan arbitrary targets, or collect sensitive user data.
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <section
             aria-labelledby="security-terminal-title"
-            className="overflow-hidden rounded-lg border border-emerald-500/30 bg-[#08110e] shadow-[0_0_0_1px_rgba(52,211,153,0.12)]"
+            className="overflow-hidden rounded-lg border border-primary/30 bg-card shadow-[0_0_0_1px_var(--glow-color)]"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary/20 px-4 py-3 sm:px-5">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-emerald-500/30 bg-emerald-400/10 font-mono text-xs font-bold text-emerald-300">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-primary/30 bg-primary/10 font-mono text-xs font-bold text-primary">
                   BP
                 </span>
                 <div className="min-w-0">
-                  <h2 id="security-terminal-title" className="flex items-center gap-2 font-mono text-sm text-emerald-100">
-                    <Terminal className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <h2 id="security-terminal-title" className="flex items-center gap-2 font-mono text-sm text-foreground">
+                    <Terminal className="h-4 w-4 shrink-0 text-primary" />
                     <span className="truncate">guide@brijesh:~$</span>
                   </h2>
-                  <p className="mt-1 font-mono text-[10px] text-emerald-500/80">LOCAL SECURITY GUIDANCE · EDUCATIONAL ONLY</p>
+                  <p className="mt-1 font-mono text-[10px] text-muted-foreground">LOCAL SECURITY GUIDANCE · EDUCATIONAL ONLY</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setTerminalMessages([])}
                 disabled={terminalMessages.length === 0}
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-300/70 transition-colors hover:text-emerald-100 disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Clear
@@ -320,30 +320,30 @@ export function SecurityPanel() {
             </div>
 
             <div className="max-h-[22rem] min-h-[18rem] space-y-4 overflow-y-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-sm">
-              <p className="text-emerald-200/70">
-                <span className="text-emerald-400">guide@brijesh:~$</span> Security questions only. No device scans, exploit tools, or credential theft.
+              <p className="text-muted-foreground">
+                <span className="text-primary">guide@brijesh:~$</span> Security questions only. No device scans, exploit tools, or credential theft.
               </p>
 
               <div aria-live="polite" aria-relevant="additions" className="space-y-4">
                 {terminalMessages.map((message, index) => (
                   <div key={`${index}-${message.prompt}`} className="space-y-2 break-words">
-                    <p className="text-emerald-300">
-                      <span className="text-emerald-500">$</span> {message.prompt}
+                    <p className="text-primary">
+                      <span className="text-primary">$</span> {message.prompt}
                     </p>
-                    <p className="whitespace-pre-wrap text-slate-200">
-                      <span className="text-emerald-400">guide</span>› {message.reply}
+                    <p className="whitespace-pre-wrap text-foreground">
+                      <span className="text-primary">guide</span>› {message.reply}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="border-t border-emerald-500/20 p-3 sm:p-4">
+            <form onSubmit={handleSubmit} className="border-t border-primary/20 p-3 sm:p-4">
               <label htmlFor="security-terminal-input" className="sr-only">
                 Ask a cybersecurity question
               </label>
-              <div className="flex min-w-0 items-center gap-2 rounded border border-emerald-500/25 bg-black/30 px-3 focus-within:border-emerald-400/60 focus-within:ring-1 focus-within:ring-emerald-400/40">
-                <span aria-hidden="true" className="shrink-0 font-mono text-sm text-emerald-400">
+              <div className="flex min-w-0 items-center gap-2 rounded border border-primary/25 bg-background/60 px-3 focus-within:border-primary/60 focus-within:ring-1 focus-within:ring-primary/40">
+                <span aria-hidden="true" className="shrink-0 font-mono text-sm text-primary">
                   &gt;_
                 </span>
                 <input
@@ -354,13 +354,13 @@ export function SecurityPanel() {
                   autoComplete="off"
                   spellCheck={false}
                   placeholder="Ask a security question..."
-                  className="h-11 min-w-0 flex-1 bg-transparent font-mono text-xs text-emerald-100 outline-none placeholder:text-emerald-100/35 sm:text-sm"
+                  className="h-11 min-w-0 flex-1 bg-transparent font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
                 />
                 <button
                   type="submit"
                   disabled={!terminalInput.trim()}
                   aria-label="Send question"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-emerald-300 transition-colors hover:bg-emerald-400/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-primary transition-colors hover:bg-primary/10 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Send className="h-4 w-4" />
                 </button>
@@ -378,7 +378,7 @@ export function SecurityPanel() {
                     key={prompt}
                     type="button"
                     onClick={() => setTerminalInput(prompt)}
-                    className="font-mono text-[10px] text-emerald-300/60 transition-colors hover:text-emerald-200"
+                    className="font-mono text-[10px] text-muted-foreground transition-colors hover:text-primary"
                   >
                     {prompt}
                   </button>
@@ -387,8 +387,8 @@ export function SecurityPanel() {
             </form>
           </section>
 
-          <aside className="rounded-lg border border-emerald-500/20 bg-background/50 p-4 shadow-inner shadow-emerald-500/5">
-            <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-300">
+          <aside className="rounded-lg border border-primary/20 bg-background/50 p-4 shadow-inner shadow-primary/5">
+            <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-4 w-4" />
               Suggested topics
             </div>
@@ -399,15 +399,15 @@ export function SecurityPanel() {
                   key={question}
                   type="button"
                   onClick={() => handleSearchSelection(question)}
-                  className="flex w-full items-center justify-between gap-2 rounded border border-border/60 bg-muted/40 px-3 py-2 text-left text-sm transition-colors hover:border-emerald-500/40 hover:text-emerald-200"
+                  className="flex w-full items-center justify-between gap-2 rounded border border-border/60 bg-muted/40 px-3 py-2 text-left text-sm transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   <span className="truncate">{question}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
                 </button>
               ))}
             </div>
 
-            <div className="mt-6 rounded border border-border/60 bg-emerald-500/5 p-3 font-mono text-[10px] text-emerald-200/80">
+            <div className="mt-6 rounded border border-border/60 bg-primary/5 p-3 font-mono text-[10px] text-muted-foreground">
               Search by topic, category, or exact question. Results are local and defensive.
             </div>
           </aside>
@@ -416,12 +416,12 @@ export function SecurityPanel() {
         <div className="mt-8 rounded-lg border border-border/50 bg-card/50 p-4">
           <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
               <input
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search the knowledge base..."
-                className="h-11 w-full rounded border border-emerald-500/20 bg-background pl-10 pr-3 font-mono text-sm text-foreground outline-none transition-colors focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20"
+                className="h-11 w-full rounded border border-primary/20 bg-background pl-10 pr-3 font-mono text-sm text-foreground outline-none transition-colors focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
@@ -434,7 +434,7 @@ export function SecurityPanel() {
                   className={cn(
                     "rounded border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors",
                     activeDifficulty === difficulty
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-200"
+                      ? "border-primary/50 bg-primary/10 text-primary"
                       : "border-border/60 text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -453,7 +453,7 @@ export function SecurityPanel() {
                 className={cn(
                   "rounded border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors",
                   activeCategory === category
-                    ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-200"
+                    ? "border-primary/50 bg-primary/10 text-primary"
                     : "border-border/60 text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -476,13 +476,13 @@ export function SecurityPanel() {
                   className={cn(
                     "rounded border p-3 text-left transition-colors",
                     selectedEntry.id === entry.id
-                      ? "border-emerald-500/50 bg-emerald-500/10"
-                      : "border-border/50 bg-background/60 hover:border-emerald-500/30",
+                      ? "border-primary/50 bg-primary/10"
+                      : "border-border/50 bg-background/60 hover:border-primary/30",
                   )}
                 >
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300">{entry.category}</span>
-                    <span className="rounded border border-emerald-500/30 bg-emerald-500/5 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-emerald-200">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">{entry.category}</span>
+                    <span className="rounded border border-primary/30 bg-primary/5 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-primary">
                       {entry.difficulty}
                     </span>
                   </div>
@@ -491,48 +491,48 @@ export function SecurityPanel() {
               ))}
             </div>
 
-            <article className="rounded border border-emerald-500/20 bg-[#08110e] p-5 shadow-inner shadow-emerald-500/5">
+            <article className="rounded border border-primary/20 bg-card p-5 shadow-inner shadow-primary/5">
               {selectedEntry && (
                 <>
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-emerald-300">{selectedEntry.category}</div>
-                      <h3 className="mt-2 text-2xl font-semibold leading-tight text-emerald-50">{selectedEntry.question}</h3>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">{selectedEntry.category}</div>
+                      <h3 className="mt-2 text-2xl font-semibold leading-tight text-foreground">{selectedEntry.question}</h3>
                     </div>
-                    <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-200">
+                    <span className="rounded border border-primary/30 bg-primary/10 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
                       {selectedEntry.difficulty}
                     </span>
                   </div>
 
-                  <div className="space-y-5 text-sm leading-relaxed text-slate-200">
+                  <div className="space-y-5 text-sm leading-relaxed text-foreground">
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">What is it?</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">What is it?</h4>
                       <p>{selectedEntry.answer.whatIsIt}</p>
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">Why does it matter?</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">Why does it matter?</h4>
                       <p>{selectedEntry.answer.whyItMatters}</p>
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">Example</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">Example</h4>
                       <p>{selectedEntry.answer.example}</p>
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">How to detect it</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">How to detect it</h4>
                       <p>{selectedEntry.answer.howToDetectIt}</p>
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">How to prevent it</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">How to prevent it</h4>
                       <p>{selectedEntry.answer.howToPreventIt}</p>
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">Best practices</h4>
-                      <ul className="list-inside list-disc space-y-1 text-slate-200">
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">Best practices</h4>
+                      <ul className="list-inside list-disc space-y-1 text-foreground">
                         {selectedEntry.answer.bestPractices.map((practice) => (
                           <li key={practice}>{practice}</li>
                         ))}
@@ -540,7 +540,7 @@ export function SecurityPanel() {
                     </div>
 
                     <div>
-                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">Related topics</h4>
+                      <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">Related topics</h4>
                       <div className="flex flex-wrap gap-2">
                         {selectedEntry.relatedQuestions.map((relatedQuestion) => {
                           const relativeEntry = securityKnowledgeEntries.find((entry) => entry.id === relatedQuestion)
@@ -557,7 +557,7 @@ export function SecurityPanel() {
                                   setSearchQuery(entry.question)
                                 }
                               }}
-                              className="rounded border border-emerald-500/25 bg-emerald-500/5 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-200 transition-colors hover:border-emerald-500/40 hover:text-emerald-100"
+                              className="rounded border border-primary/25 bg-primary/5 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-primary transition-colors hover:border-primary/40 hover:text-foreground"
                             >
                               {label}
                             </button>
