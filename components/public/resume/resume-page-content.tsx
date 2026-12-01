@@ -2,6 +2,7 @@
 
 import { Download, ExternalLink, MessageCircle } from "lucide-react"
 import { useEffect, useState } from "react"
+import { BrandMark } from "@/components/brand-mark"
 
 const fullName = "Brijesh Palta"
 
@@ -27,15 +28,18 @@ export function ResumePageContent() {
       <section className="px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
         <div className="mx-auto max-w-4xl">
           <div className="space-y-6 sm:space-y-8">
-            <div className="space-y-4">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.35em] text-muted-foreground">
-                Professional Resume
-              </p>
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-balance">
-                {displayName}
-                {!nameComplete && <span className="animate-pulse ml-1">_</span>}
-              </h1>
-              <p className="text-xl text-primary font-semibold">Cyber Security | Software Engineering | AI & Machine Learning</p>
+            <div className="flex items-start justify-between gap-4 sm:gap-8">
+              <div className="min-w-0 space-y-4">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.35em] text-muted-foreground">
+                  Professional Resume
+                </p>
+                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-balance">
+                  {displayName}
+                  {!nameComplete && <span className="animate-pulse ml-1">_</span>}
+                </h1>
+                <p className="text-xl text-primary font-semibold">Cyber Security | Software Engineering | AI & Machine Learning</p>
+              </div>
+              <BrandMark className="h-16 w-16 text-primary sm:h-24 sm:w-24" />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -66,8 +70,8 @@ export function ResumePageContent() {
             </div>
 
             <a
-              href="/brijesh-palta-portfolio/Brijesh_Palta_Resume.txt"
-              download="Brijesh_Palta_Resume.txt"
+              href={`${process.env.NODE_ENV === "production" ? "/brijesh-palta-portfolio" : ""}/Brijesh_Palta_Resume.pdf`}
+              download="Brijesh_Palta_Resume.pdf"
               className="inline-flex items-center gap-2 rounded-lg border border-primary bg-primary/10 px-6 py-3 font-mono text-sm text-primary hover:bg-primary/20 transition-colors"
             >
               <Download className="h-4 w-4" />
